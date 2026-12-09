@@ -16,7 +16,7 @@ class CrudRepository{
 
         }
         catch(error){
-             console.log('FULL ERROR:', error);
+          
             logger.error('Error creating record:' + error.message);
             throw error;
         }
