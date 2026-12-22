@@ -15,10 +15,10 @@ const {SuccessResponse,ErrorResponse}= Response;
             SuccessResponse.data= airplane;
             return res.status(StatusCodes.CREATED).json(SuccessResponse);
     }catch(error){
-        ErrorResponse.message= 'Not able to create an airplane';
-        ErrorResponse.error={explanation:'Not able to create an airplane'};
+        
+        ErrorResponse.error=error;
        
-        return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json(ErrorResponse);
+        return res.status(error.statusCode).json(ErrorResponse);
 
     }
 }

@@ -8,18 +8,9 @@ class CrudRepository{
     }
 
     async create(data){
-        try{
-            console.log('MODEL:', this.model);
-    console.log('DATA:', data);
-            const result= await this.model.create(data);
+          const result= await this.model.create(data);
             return result;
-
-        }
-        catch(error){
-          
-            logger.error('Error creating record in crud repository:' + error.message);
-            throw error;
-        }
+        
     }
 
     async destroy(id){
