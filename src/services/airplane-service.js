@@ -17,7 +17,6 @@ export async function createAirplane(data){
             error.errors.forEach((err)=>{
                 explanation.push(err.message);
             })
-            console.log('Explanation:', explanation);
             throw new AppError(explanation, httpStatusCodes.BAD_REQUEST);
             
         }
