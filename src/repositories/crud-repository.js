@@ -17,7 +17,7 @@ class CrudRepository{
         }
         catch(error){
           
-            logger.error('Error creating record:' + error.message);
+            logger.error('Error creating record in crud repository:' + error.message);
             throw error;
         }
     }
@@ -29,22 +29,11 @@ class CrudRepository{
 
         }
         catch(error){
-            logger.error('Error destroying record:', error.message);
+            logger.error('Error destroying record in crud repository:', error.message);
             throw error;
         }
     }
 
-    async destroy(id){
-        try{
-            const result= await this.model.destroy({where:{id}});
-            return result;
-
-        }
-        catch(error){
-            logger.error('Error destroying record:', error.message);
-            throw error;
-        }
-    }
 
     async get(id){
         try{
@@ -53,7 +42,7 @@ class CrudRepository{
 
         }
         catch(error){
-            logger.error('Error getting record:', error.message);
+            logger.error('Error getting record in crud repository:', error.message);
             throw error;
         }
     }
@@ -65,7 +54,7 @@ class CrudRepository{
 
         }
         catch(error){
-            logger.error('Error getting all records:', error.message);
+            logger.error('Error getting all records in crud repository:', error.message);
             throw error;
         }
     }
@@ -77,7 +66,7 @@ class CrudRepository{
 
         }
         catch(error){
-            logger.error('Error updating record:', error.message);
+            logger.error('Error updating record in crud repository:', error.message);
             throw error;
         }
     }

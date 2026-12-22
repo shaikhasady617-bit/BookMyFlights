@@ -1,6 +1,6 @@
 const success={
 
-    success: success,
+    success: true,
     message: 'Successfully completed the operation',
     data:{},
     error:{}

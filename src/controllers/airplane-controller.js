@@ -1,27 +1,24 @@
 
 import AirplaneService from '../services/index.js';
+import Response from '../utils/common/index.js';
 import {StatusCodes} from 'http-status-codes';
+
+
 const {createAirplane}= AirplaneService;
+const {SuccessResponse,ErrorResponse}= Response;
 
  async function createAirplaneController(req,res){
     try{
         const airplane= await createAirplane({modelNumber:req.body.modelNumber,
             capacity:req.body.capacity});
-            return res.status(StatusCodes.CREATED).json({
-                data: airplane,
-                success: true,
-                message: "Successfully created an airplane",
-                err:{}
-            })
+            SuccessResponse.message= 'Successfully created an airplane';
+            SuccessResponse.data= airplane;
+            return res.status(StatusCodes.CREATED).json(SuccessResponse);
     }catch(error){
+        ErrorResponse.message= 'Not able to create an airplane';
+        ErrorResponse.error={explanation:'Not able to create an airplane'};
        
-        return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-            
-            data:{},
-            success: false,
-            message: "Not able to create an airplane",
-            err:error
-        });
+        return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json(ErrorResponse);
 
     }
 }
