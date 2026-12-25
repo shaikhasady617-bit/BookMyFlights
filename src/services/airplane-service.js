@@ -26,4 +26,24 @@ export async function createAirplane(data){
     }
 }
 
+export async function getAirplanes(){
+    try{
+        const airplanes=await airplaneRepository.getAll();
+        return airplanes;
+
+
+    }catch(error){
+        if(error.name == 'SequelizeValidationError'){
+            let explanation= [];
+            error.errors.forEach((err)=>{
+                explanation.push(err.message);
+            })
+            throw new AppError(explanation, httpStatusCodes.BAD_REQUEST);
+        }
+        console.error("getAirplanes error:", error); // <-- see the real DB/code error
+        throw new AppError('Cannot fetch airplanes', httpStatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
+
+
 
