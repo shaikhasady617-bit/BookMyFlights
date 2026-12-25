@@ -22,7 +22,7 @@ class CrudRepository{
 
     async get(id){
      
-            const result= await this.model.findByPk({where:{id}});
+            const result= await this.model.findByPk(id);
             return result;
 
         
@@ -30,7 +30,7 @@ class CrudRepository{
     }
 
     async getAll(){
-        
+
        
             const result= await this.model.findAll();
             return result;

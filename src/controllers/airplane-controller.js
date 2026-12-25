@@ -35,7 +35,7 @@ async function getAirplanesController(req,res){
 
 async function getAirplaneController(req,res){
     try{
-        const airplane= await getAirplane(req.params.id);
+          const airplane = await getAirplane(req.params.id);
         SuccessResponse.message='Successfully fetched airplane';
         SuccessResponse.data=airplane;
         return res.status(StatusCodes.OK).json(SuccessResponse);

@@ -45,6 +45,7 @@ export async function getAirplane(id){
         const airplanes= await airplaneRepository.get(id);
         return airplanes;
     }catch(error){
+        console.error("getAirplanes error:", error);
         throw new AppError('Cannot fetch airplane', httpStatusCodes.INTERNAL_SERVER_ERROR);
     }
 }
