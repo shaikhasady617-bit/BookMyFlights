@@ -14,52 +14,36 @@ class CrudRepository{
     }
 
     async destroy(id){
-        try{
+      
             const result= await this.model.destroy({where:{id}});
             return result;
 
-        }
-        catch(error){
-            logger.error('Error destroying record in crud repository:', error.message);
-            throw error;
-        }
     }
 
-
     async get(id){
-        try{
+     
             const result= await this.model.findByPk({where:{id}});
             return result;
 
-        }
-        catch(error){
-            logger.error('Error getting record in crud repository:', error.message);
-            throw error;
-        }
+        
+        
     }
 
     async getAll(){
-        try{
+        
+       
             const result= await this.model.findAll();
             return result;
 
-        }
-        catch(error){
-            logger.error('Error getting all records in crud repository:', error.message);
-            throw error;
-        }
+      
     }
 
     async update(id, data){
-        try{
+      
             const result= await this.model.update(data, {where:{id}});
             return result;
 
-        }
-        catch(error){
-            logger.error('Error updating record in crud repository:', error.message);
-            throw error;
-        }
+        
     }
 }
 
