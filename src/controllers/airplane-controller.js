@@ -47,6 +47,27 @@ async function getAirplaneController(req,res){
 
 async function updateAirplaneController(req,res){
     try{
-        
+        const airplane = await updateAirplane(req.params.id,{modelNumber:req.body.modelNumber,capacity:req.body.capacity});
+        SuccessResponse.message='Successfully updated airplane';
+        SuccessResponse.data=airplane;
+        return res.status(StatusCodes.OK).json(SuccessResponse);
+
+    }catch(error){
+        ErrorResponse.error=error;
+        return res.status(error.statusCode).json(ErrorResponse);
     }
-export {createAirplaneController, getAirplanesController};
+}
+
+async function destroyAirplaneController(req,res){
+    try{
+        const airplane= await destroyAirplane(req.params.id);
+        SuccessResponse.message='Successfully deleted airplane';
+        SuccessResponse.data=airplane;
+        return res.status(StatusCodes.OK).json(SuccessResponse);
+    }catch(error){
+        ErrorResponse.error=error;
+        return res.status(error.statusCode).json(ErrorResponse);
+    }
+}
+
+export {createAirplaneController, getAirplanesController, getAirplaneController, updateAirplaneController,destroyAirplaneController};
