@@ -1,7 +1,10 @@
 
-import {createAirplane,getAirplanes} from './airplane-service.js';
+import {createAirplane,getAirplanes,getAirplane,updateAirplane,destroyAirplane} from './airplane-service.js';
 
 export default {
     createAirplane,
-    getAirplanes
+    getAirplanes,
+    getAirplane,
+    updateAirplane,
+    destroyAirplane
 }   
