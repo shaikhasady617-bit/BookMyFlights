@@ -1,6 +1,7 @@
 
-import {createAirplane} from './airplane-service.js';
+import {createAirplane,getAirplanes} from './airplane-service.js';
 
 export default {
-    createAirplane
+    createAirplane,
+    getAirplanes
 }   
