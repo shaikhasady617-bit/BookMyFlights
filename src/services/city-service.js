@@ -13,6 +13,15 @@ export async function createCity(data){
         return city;
 
     }catch(error){
+
+        if(error.name == 'SequelizeUniqueConstraintError'){
+            let explanation= [];
+            error.errors.forEach((err)=>{
+                explanation.push(err.message);
+            })
+            throw new AppError(explanation, StatusCodes.BAD_REQUEST);
+        }
+
         if(error.name == 'SequelizeValidationError'){
             let explanation= [];
             error.errors.forEach((err)=>{
