@@ -8,4 +8,6 @@ const router = Router();
 
 router.post('/', middleware.validateCreateRequest, controller.createAirplaneController  );
 
+router.get('/', controller.getAirplanesController);
+
 export default router;
