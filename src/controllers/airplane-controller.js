@@ -2,9 +2,7 @@
 import AirplaneService from '../services/index.js';
 import Response from '../utils/common/index.js';
 import {StatusCodes} from 'http-status-codes';
-
-
-const {createAirplane}= AirplaneService;
+const {createAirplane, getAirplanes}= AirplaneService;
 const {SuccessResponse,ErrorResponse}= Response;
 
  async function createAirplaneController(req,res){
@@ -23,5 +21,16 @@ const {SuccessResponse,ErrorResponse}= Response;
     }
 }
 
+async function getAirplanesController(req,res){
+    try{
+        const airplanes= await getAirplanes();
+        SuccessResponse.message='Successfully fetched airplanes';
+        SuccessResponse.data=airplanes;
+        return res.status(StatusCodes.OK).json(SuccessResponse);
+    }catch(error){
+        ErrorResponse.error=error;
+        return res.status(error.statusCode).json(ErrorResponse);
+    }  
+}
 
-export {createAirplaneController};
+export {createAirplaneController, getAirplanesController};
