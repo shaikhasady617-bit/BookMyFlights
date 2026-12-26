@@ -11,6 +11,12 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
+      this.hasMany(models.Airport, {
+        foreignKey: 'CityId',
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE',
+      
+    })
     }
   }
   City.init({
