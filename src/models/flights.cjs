@@ -14,6 +14,20 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   Flights.init({
+    flightNumber: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+      validate: {
+        notEmpty: {
+          msg: "Flight number cannot be empty"
+        },
+        len: {
+          args: [1, 10],
+          msg: "Flight number must be between 1 and 10 characters"
+        }
+      }
+    },
     name: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -37,6 +51,14 @@ module.exports = (sequelize, DataTypes) => {
           msg: "Price must be a positive integer"
         }
       }
+    },
+    boardingGate: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
+    totalSeats: {
+      type: DataTypes.INTEGER,
+      allowNull: false
     },
     airplaneId: {
       type: DataTypes.INTEGER,

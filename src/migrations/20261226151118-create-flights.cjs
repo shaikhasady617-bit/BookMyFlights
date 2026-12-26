@@ -9,6 +9,20 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.INTEGER
       },
+      flightNumber: {
+        type: Sequelize.STRING,
+        allowNull: false,
+        unique: true,
+        validate: {
+          notEmpty: {
+            msg: "Flight number cannot be empty"
+          },
+          len: {
+            args: [1, 10],
+            msg: "Flight number must be between 1 and 10 characters"
+          }
+        }
+      },
       name: {
         type: Sequelize.STRING,
         allowNull: false,
@@ -33,6 +47,14 @@ module.exports = {
             msg: "Price must be a positive integer"
           }
         }
+      },
+      boardingGate: {
+        type: Sequelize.STRING,
+        allowNull: true
+      },
+      totalSeats: {
+        type: Sequelize.INTEGER,
+        allowNull: false
       },
       airplaneId: {
         type: Sequelize.INTEGER,
