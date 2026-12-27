@@ -4,6 +4,7 @@ import { StatusCodes } from "http-status-codes";
 const {AirportRepository} = repositories;
 
 const airportRepository = new AirportRepository();
+
 export async function createAirport(data){
     try{
         const airport = await airportRepository.create(data);
