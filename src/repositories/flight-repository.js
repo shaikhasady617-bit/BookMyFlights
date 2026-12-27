@@ -4,7 +4,7 @@ import db from "../models/index.cjs";
 
 class FlightRepository extends CrudRepository{
     constructor(){
-        super(db.Flight);
+        super(db.Flights);
     }   
 }
 

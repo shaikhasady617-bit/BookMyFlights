@@ -66,7 +66,7 @@ module.exports = {
         onDelete: 'CASCADE',
         onUpdate: 'CASCADE'
       },
-      departureAirportId: {
+      departureAirportId: {   
         type: Sequelize.STRING,
         allowNull: false,
         references: {

@@ -11,6 +11,7 @@ async function createFlightController(req, res) {
         const flight= await createFlight({
             flightNumber: req.body.flightNumber,
             airplaneId: req.body.airplaneId,
+            name: req.body.name,
             departureAirportId: req.body.departureAirportId,
             arrivalAirportId: req.body.arrivalAirportId,
             arrivalTime: req.body.arrivalTime,

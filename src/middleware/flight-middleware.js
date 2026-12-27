@@ -5,9 +5,29 @@ import AppError from '../utils/app-error.js';
 const {ErrorResponse} = Response;
 
 function validateFlightCreateRequest(req, res, next) {
+    const departureTime = new Date(req.body.departureTime);
+    const arrivalTime = new Date(req.body.arrivalTime);
+    if(Number.isNaN(departureTime.getTime()) || Number.isNaN(arrivalTime.getTime())){
+        ErrorResponse.message = 'Invalid date format for departureTime or arrivalTime';
+        ErrorResponse.error= new AppError(['Invalid date format for departureTime or arrivalTime'], StatusCodes.BAD_REQUEST);
+        return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
+    }
+
+    if(departureTime.getTime() >= arrivalTime.getTime()){
+        ErrorResponse.message = 'Departure time must be before arrival time';
+        ErrorResponse.error= new AppError(['Departure time must be before arrival time'], StatusCodes.BAD_REQUEST);
+        return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
+    }
+
     if (!req.body.flightNumber) {
         ErrorResponse.message = 'Flight Number not found in the oncoming request in the correct form';
         ErrorResponse.error= new AppError(['Flight Number not found in the oncoming request in the correct form'], StatusCodes.BAD_REQUEST);
+        return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
+    }
+
+    if( !req.body.name) {
+        ErrorResponse.message = 'Flight Name not found in the oncoming request in the correct form';
+        ErrorResponse.error= new AppError(['Flight Name not found in the oncoming request in the correct form'], StatusCodes.BAD_REQUEST);
         return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
     }
 

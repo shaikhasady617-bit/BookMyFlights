@@ -18,6 +18,7 @@ export async function createFlight(data){
             });
             throw new AppError(explanation, StatusCodes.BAD_REQUEST);
         }
+        console.error("createFlight error:", error);
         throw new AppError('Invalid data type passed for creating a flight, Cannot create flight', StatusCodes.BAD_REQUEST);
     }   
 
