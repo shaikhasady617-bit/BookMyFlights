@@ -58,15 +58,33 @@ module.exports = {
       },
       airplaneId: {
         type: Sequelize.INTEGER,
-        allowNull: false
+        allowNull: false,
+        references: {
+          model: 'Airplanes',
+          key: 'id'
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
       },
       departureAirportId: {
-        type: Sequelize.INTEGER,
-        allowNull: false
+        type: Sequelize.STRING,
+        allowNull: false,
+        references: {
+          model: 'Airports',
+          key: 'code'
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
       },
       arrivalAirportId: {
-        type: Sequelize.INTEGER,
-        allowNull: false
+        type: Sequelize.STRING,
+        allowNull: false,
+        references: {
+          model: 'Airports',
+          key: 'code'
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
       },
       departureTime: {
         type: Sequelize.DATE,
