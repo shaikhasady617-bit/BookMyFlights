@@ -1,7 +1,10 @@
 
 import {createAirplane,getAirplanes,getAirplane,updateAirplane,destroyAirplane} from './airplane-service.js';
 import {createCity,getCities,getCity,updateCity,deleteCity} from './city-service.js';
+import {createAirport,getAirports,getAirport,updateAirport,deleteAirport} from './airport-service.js';
+
 export default {
+    //airplane export starts from here
     createAirplane,
     getAirplanes,
     getAirplane,
@@ -13,6 +16,12 @@ export default {
     getCities,
     getCity,
     updateCity,
-    deleteCity
+    deleteCity,
 
+    //airport export starts from here
+    createAirport,
+    getAirports,
+    getAirport,
+    updateAirport,
+    deleteAirport
 }   
