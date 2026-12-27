@@ -1,4 +1,4 @@
-import repositories from "./repositories/index.js";
+import repositories from "../repositories/index.js";
 import AppError from "../utils/app-error.js";
 import { StatusCodes } from "http-status-codes";
 const {AirportRepository} = repositories;

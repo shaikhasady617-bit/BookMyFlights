@@ -11,7 +11,7 @@ async function createAirportController(req, res) {
             name: req.body.name,
             code: req.body.code,
             address: req.body.address,
-            cityId: req.body.cityId
+            CityId: req.body.CityId
         });
         SuccessResponse.message = 'Successfully created an airport';
         SuccessResponse.data = airport;
