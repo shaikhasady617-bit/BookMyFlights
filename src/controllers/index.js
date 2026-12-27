@@ -3,6 +3,9 @@ import infoController from "./info-controller.js"
 import {createAirplaneController,getAirplanesController,getAirplaneController,updateAirplaneController,destroyAirplaneController} from "./airplane-controller.js"
 
 import * as CityControllers from "./city-controller.js"
+import * as AirportControllers from "./airport-controller.js"
+
+
 export default {
       infoController,
       createAirplaneController,
@@ -12,5 +15,8 @@ export default {
       destroyAirplaneController,
 
       //city controllers
-      CityControllers
+      CityControllers,
+
+      //airport controllers
+      AirportControllers
 };
