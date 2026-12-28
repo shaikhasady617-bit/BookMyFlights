@@ -1,6 +1,6 @@
 import repositories from "../repositories/index.js";
 import AppError from "../utils/app-error.js";
-
+import {Op} from "sequelize";
 import { StatusCodes } from "http-status-codes";
 const {FlightRepository}= repositories;
 
@@ -24,3 +24,55 @@ export async function createFlight(data){
 
 }
 
+
+export  async function getAllFlights(query){
+ 
+    try{
+    let customFilter= {};
+
+    const tripsList=String(query.trips).split(',').map((s) => s.trim()).filter(Boolean);
+
+    const tripConditions=[]
+
+    for(const trip of tripsList){
+        const [departureAirportId, arrivalAirportId]= trip.split('-').map((s) => s.trim());
+        if(!departureAirportId || !arrivalAirportId){
+            throw new AppError('Invalid trip format. Expected format: departureAirportId-arrivalAirportId', StatusCodes.BAD_REQUEST);
+        }
+        tripConditions.push({departureAirportId, arrivalAirportId});
+      
+    }
+        customFilter[Op.or]= tripConditions;
+    if(query.price){
+        const [minPrice, maxPrice]= query.price.split('-').map((s) => Number(s.trim()));
+        if(!Number.isFinite(minPrice) || !Number.isFinite(maxPrice) || minPrice < 0 || maxPrice < 0 || minPrice > maxPrice){
+            throw new AppError('Invalid price format. Expected format: minPrice-maxPrice', StatusCodes.BAD_REQUEST);
+        }
+        customFilter.price= {[Op.between]: [minPrice, maxPrice || 20000]};
+    }
+    if(query.travellers){
+        const travellers= Number(query.travellers);
+        if(!Number.isFinite(travellers) || travellers < 1){
+            throw new AppError('Invalid travellers format. Expected a positive integer', StatusCodes.BAD_REQUEST);
+        }
+        customFilter.totalSeats= {[Op.gte]: travellers};
+    }
+
+    if(query.tripDate){
+        const tripDate= new Date(query.tripDate);
+        if(isNaN(tripDate)){
+            throw new AppError('Invalid trip date format. Expected format: YYYY-MM-DD', StatusCodes.BAD_REQUEST);
+        }
+        customFilter.departureTime= {[Op.gte]: tripDate};
+    }
+        console.log("customFilter:", customFilter);
+        const flights= await flightRepository.getAllFlights(customFilter);
+        return flights;
+    }catch(error){
+        if(error.statusCode == StatusCodes.NOT_FOUND){
+            throw new AppError('The flights you requested are not available', StatusCodes.NOT_FOUND);
+        }
+        console.error("getAllFlights error:", error);
+        throw new AppError('Cannot fetch flights', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
