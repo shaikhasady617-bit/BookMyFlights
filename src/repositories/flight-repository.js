@@ -8,9 +8,10 @@ class FlightRepository extends CrudRepository{
         super(db.Flights);
     }   
 
-    async getAllFlights(filter){
+    async getAllFlights(filter,sortFilters){
         const flights= await db.Flights.findAll({
             where:filter,
+            order: sortFilters
         });
 
         if(flights.length===0){

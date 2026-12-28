@@ -29,6 +29,7 @@ export  async function getAllFlights(query){
  
     try{
     let customFilter= {};
+    let sortFilters= [];
 
     const tripsList=String(query.trips).split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -89,9 +90,22 @@ export  async function getAllFlights(query){
     [Op.lt]: endOfDay,
   };
 }
+    const ALLOWED_SORT_FIELDS = new Set(['price', 'departureTime', 'arrivalTime']);
+    if(query.sort){
+        const params= query.sort.split(',').map((s) => s.trim()).filter(Boolean);
+        for(const param of params){
+            const [field,order]=param.split(':').map((s) => s.trim());
+            if(!field || !order || !['asc','desc'].includes(order.toLowerCase(),) || !ALLOWED_SORT_FIELDS.has(field)){
+                throw new AppError('Invalid sort format. Expected format: field:asc|desc', StatusCodes.BAD_REQUEST);
+            }
+            sortFilters.push([field, order.toUpperCase()]);
+        }
+
+    }
 
         console.log("customFilter:", customFilter);
-        const flights= await flightRepository.getAllFlights(customFilter);
+        console.log("sortFilters:", sortFilters);
+        const flights= await flightRepository.getAllFlights(customFilter, sortFilters);
         return flights;
     }catch(error){
         if(error.statusCode == StatusCodes.NOT_FOUND){
