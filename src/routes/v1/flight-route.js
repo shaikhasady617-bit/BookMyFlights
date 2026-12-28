@@ -6,6 +6,6 @@ const router = express.Router();
 const { FlightControllers } = controller;
 
 router.post('/', middleware.validateFlightCreateRequest, FlightControllers.createFlightController);
-
+router.get('/', FlightControllers.getAllFlightsController);
 
 export default router;
