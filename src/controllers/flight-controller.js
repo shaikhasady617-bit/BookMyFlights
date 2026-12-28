@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 
 const { SuccessResponse, ErrorResponse } = Response;
 
-const {createFlight } = Services;
+const {createFlight,getAllFlights } = Services;
 
 async function createFlightController(req, res) {
     try{
@@ -30,5 +30,16 @@ async function createFlightController(req, res) {
         
     }
 
+async function getAllFlightsController(req, res) {
+    try{
+        const flights= await getAllFlights(req.query);
+        SuccessResponse.message = 'Flights fetched successfully';
+        SuccessResponse.data = flights;
+        return res.status(StatusCodes.OK).json(SuccessResponse);
+    }catch(error){
+        ErrorResponse.error = error;
+        return res.status(error.statusCode).json(ErrorResponse);
+    }
+}
 
-export { createFlightController };
+export { createFlightController, getAllFlightsController };
