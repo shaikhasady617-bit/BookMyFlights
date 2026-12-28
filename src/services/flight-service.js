@@ -58,13 +58,38 @@ export  async function getAllFlights(query){
         customFilter.totalSeats= {[Op.gte]: travellers};
     }
 
-    if(query.tripDate){
-        const tripDate= new Date(query.tripDate);
-        if(isNaN(tripDate)){
-            throw new AppError('Invalid trip date format. Expected format: YYYY-MM-DD', StatusCodes.BAD_REQUEST);
-        }
-        customFilter.departureTime= {[Op.gte]: tripDate};
-    }
+    if (query.tripDate) {
+  const dateStr = String(query.tripDate).trim();
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    throw new AppError(
+      'Invalid trip date format. Expected format: YYYY-MM-DD',
+      StatusCodes.BAD_REQUEST
+    );
+  }
+
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const startOfDay = new Date(Date.UTC(year, month - 1, day));
+  const endOfDay = new Date(Date.UTC(year, month - 1, day + 1));
+
+  if (
+    Number.isNaN(startOfDay.getTime()) ||
+    startOfDay.getUTCFullYear() !== year ||
+    startOfDay.getUTCMonth() !== month - 1 ||
+    startOfDay.getUTCDate() !== day
+  ) {
+    throw new AppError(
+      'Invalid calendar date in tripDate',
+      StatusCodes.BAD_REQUEST
+    );
+  }
+
+  customFilter.departureTime = {
+    [Op.gte]: startOfDay,
+    [Op.lt]: endOfDay,
+  };
+}
+
         console.log("customFilter:", customFilter);
         const flights= await flightRepository.getAllFlights(customFilter);
         return flights;
