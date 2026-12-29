@@ -21,12 +21,24 @@ class FlightRepository extends CrudRepository{
                 {
                     model:db.Airport,
                     as:'departureAirport',
-                    attributes:['code','name']
+                    attributes:['code','name','CityId'],
+                    include:[
+                        {
+                            model:db.City,
+                            attributes:['name']
+                        }
+                    ]
                 },
                 {
                     model:db.Airport,
                     as:'arrivalAirport',
-                    attributes:['code','name']
+                    attributes:['code','name','CityId'],
+                    include:[
+                        {
+                            model:db.City,
+                            attributes:['name']
+                        }
+                    ]
                 }
             ]
         });
