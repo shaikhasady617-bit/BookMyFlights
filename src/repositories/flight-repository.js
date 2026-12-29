@@ -11,7 +11,24 @@ class FlightRepository extends CrudRepository{
     async getAllFlights(filter,sortFilters){
         const flights= await db.Flights.findAll({
             where:filter,
-            order: sortFilters
+            order: sortFilters,
+            include:[
+                {
+                    model:db.Airplane,
+                    attributes:['modelNumber']
+
+                },
+                {
+                    model:db.Airport,
+                    as:'departureAirport',
+                    attributes:['code','name']
+                },
+                {
+                    model:db.Airport,
+                    as:'arrivalAirport',
+                    attributes:['code','name']
+                }
+            ]
         });
 
         if(flights.length===0){
