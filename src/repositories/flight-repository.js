@@ -9,6 +9,7 @@ class FlightRepository extends CrudRepository{
     }   
 
     async getAllFlights(filter,sortFilters){
+
         const flights= await db.Flights.findAll({
             where:filter,
             order: sortFilters,
@@ -48,6 +49,21 @@ class FlightRepository extends CrudRepository{
         }
         return flights;
         }
-}
+
+        async updateRemainingSeats(flightId, seatsToBook,dec=true)
+        {
+          
+            if(dec){
+               const response=await db.Flights.decrement(flightId);
+               return response;
+            }else{
+                const response=await db.flight.increment('totalSeats',{by:seatsToBook});
+                return response;
+            }
+        }
+    }
+
+            
+
 
 export default FlightRepository;
