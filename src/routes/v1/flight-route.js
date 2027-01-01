@@ -7,5 +7,7 @@ const { FlightControllers } = controller;
 
 router.post('/', middleware.validateFlightCreateRequest, FlightControllers.createFlightController);
 router.get('/', FlightControllers.getAllFlightsController);
+router.get('/:id', FlightControllers.getFlightByIdController);
+router.put('/:id', FlightControllers.updateFlightController);
 
 export default router;
