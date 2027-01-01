@@ -115,3 +115,40 @@ export  async function getAllFlights(query){
         throw new AppError('Cannot fetch flights', StatusCodes.INTERNAL_SERVER_ERROR);
     }
 }
+
+export async function getFlightById(flightId){
+    try{
+        const flight=await flightRepository.get(flightId);
+        return flight;
+    }catch(error){
+        if(error.statusCode == StatusCodes.NOT_FOUND){
+            throw new AppError('The flight you requested is not available', StatusCodes.NOT_FOUND);
+        }
+        throw new AppError('Cannot fetch flight', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
+
+export async function updateFlight(flightId,data){
+    try{
+        const flight=await flightRepository.update(flightId,data);
+        return flight;
+    }catch(error){
+        if(error.name == 'SequelizeValidationError'){
+            let explanation= [];
+            error.errors.forEach((err)=>{
+                explanation.push(err.message);
+            });
+            throw new AppError(explanation, StatusCodes.BAD_REQUEST);
+        }
+        throw new AppError('Cannot update flight', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
+
+export async function updateRemainingSeats(data){
+    try{
+        const flight=await flightRepository.updateRemainingSeats(data.flightId,data.seatsToBook,data.dec);
+        return flight;
+    }catch(error){
+        throw new AppError('Cannot update remaining seats', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+}
