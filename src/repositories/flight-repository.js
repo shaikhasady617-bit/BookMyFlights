@@ -5,6 +5,7 @@ import AppError from "../utils/app-error.js";
 import { Op } from "sequelize";
 import Sequelize from "sequelize";
 import {StatusCodes} from "http-status-codes";
+import addRowLockingMechanism from "./queries.js";
 class FlightRepository extends CrudRepository{
     constructor(){
         super(db.Flights);
@@ -54,7 +55,7 @@ class FlightRepository extends CrudRepository{
 
         async updateRemainingSeats(flightId, seatsToBook,dec=true)
         {
-            await db.sequelize.query(`SELECT * from flights WHERE id=${flightId} FOR UPDATE;`);
+            await db.sequelize.query(addRowLockingMechanism(flightId));
             if(dec){
                const response=await db.Flights.decrement('totalSeats',{by:seatsToBook,where:{id:flightId,totalSeats: { [Op.gte]: seatsToBook }}});
                const tuple=Array.isArray(response) ? response[0] : response;
