@@ -2,6 +2,7 @@
 import CrudRepository from "./crud-repository.js";
 import db from "../models/index.cjs";
 import AppError from "../utils/app-error.js";
+import { Op } from "sequelize";
 import {StatusCodes} from "http-status-codes";
 class FlightRepository extends CrudRepository{
     constructor(){
@@ -54,10 +55,16 @@ class FlightRepository extends CrudRepository{
         {
           
             if(dec){
-               const response=await db.Flights.decrement(flightId);
+               const response=await db.Flights.decrement('totalSeats',{by:seatsToBook,where:{id:flightId,totalSeats: { [Op.gte]: seatsToBook }}});
                return response;
+               if(!response){
+                throw new AppError('Flight not found or insufficient seats available', StatusCodes.NOT_FOUND);
+               }
             }else{
-                const response=await db.flight.increment('totalSeats',{by:seatsToBook});
+                const response=await db.Flights.increment('totalSeats',{by:seatsToBook,where:{id:flightId}});
+                if(!response){
+                    throw new AppError('Flight not found', StatusCodes.NOT_FOUND);
+                }
                 return response;
             }
         }
