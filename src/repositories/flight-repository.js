@@ -56,15 +56,19 @@ class FlightRepository extends CrudRepository{
           
             if(dec){
                const response=await db.Flights.decrement('totalSeats',{by:seatsToBook,where:{id:flightId,totalSeats: { [Op.gte]: seatsToBook }}});
-               return response;
-               if(!response){
+               const tuple=Array.isArray(response) ? response[0] : response;
+               const affectedRows= Array.isArray(tuple) ? tuple[1] : tuple;
+               if(!affectedRows){
                 throw new AppError('Flight not found or insufficient seats available', StatusCodes.NOT_FOUND);
                }
+               return response;
             }else{
                 const response=await db.Flights.increment('totalSeats',{by:seatsToBook,where:{id:flightId}});
-                if(!response){
-                    throw new AppError('Flight not found', StatusCodes.NOT_FOUND);
-                }
+               const tuple=Array.isArray(response) ? response[0] : response;
+               const affectedRows= Array.isArray(tuple) ? tuple[0] : tuple;
+               if(!affectedRows){
+                throw new AppError('Flight not found or insufficient seats available', StatusCodes.NOT_FOUND);
+               }
                 return response;
             }
         }
