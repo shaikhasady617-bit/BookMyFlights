@@ -147,8 +147,13 @@ export async function updateFlight(flightId,data){
 export async function updateRemainingSeats(data){
     try{
         const flight=await flightRepository.updateRemainingSeats(data.flightId,data.seatsToBook,data.dec);
+        
         return flight;
     }catch(error){
+        if(error.statusCode == StatusCodes.NOT_FOUND){
+            throw new AppError('The flight you requested is not available or insufficient seats available', StatusCodes.NOT_FOUND);
+        }
+        console.error("updateRemainingSeats error:", error);
         throw new AppError('Cannot update remaining seats', StatusCodes.INTERNAL_SERVER_ERROR);
     }
 }
