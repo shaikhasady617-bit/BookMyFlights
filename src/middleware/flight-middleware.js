@@ -87,11 +87,11 @@ function validateFlightSeatUpdateRequest(req, res, next) {
         ErrorResponse.error= new AppError(['Seats to Book not found in the oncoming request in the correct form'], StatusCodes.BAD_REQUEST);
         return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
     }
-    if(!req.body.dec){
-        ErrorResponse.message = 'Decrement flag not found in the oncoming request in the correct form';
-        ErrorResponse.error= new AppError(['Decrement flag not found in the oncoming request in the correct form'], StatusCodes.BAD_REQUEST);
-        return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
-    }
+    // if(!req.body.dec){
+    //     ErrorResponse.message = 'Decrement flag not found in the oncoming request in the correct form';
+    //     ErrorResponse.error= new AppError(['Decrement flag not found in the oncoming request in the correct form'], StatusCodes.BAD_REQUEST);
+    //     return res.status(StatusCodes.BAD_REQUEST).json(ErrorResponse);
+    // }
     next();
 }
 
