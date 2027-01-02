@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 
 const { SuccessResponse, ErrorResponse } = Response;
 
-const {createFlight,getAllFlights,getFlightById,updateFlight } = Services;
+const {createFlight,getAllFlights,getFlightById,updateFlight ,updateRemainingSeats} = Services;
 
 async function createFlightController(req, res) {
     try{
@@ -80,8 +80,8 @@ async function updateFlightController(req, res) {
 }
 async function updateRemainingSeatsController(req, res) {
     try{
-        const flight=await updateRemainingSeats({
-            flightId: req.body.flightId,
+        const flight=await updateRemainingSeats( {
+            flightId: req.params.id,
             seatsToBook: req.body.seatsToBook,
             dec: req.body.dec
         });
@@ -89,6 +89,8 @@ async function updateRemainingSeatsController(req, res) {
         SuccessResponse.data= flight;
         return res.status(StatusCodes.OK).json(SuccessResponse);
     }catch(error){
+        console.log('ERR:', error?.name, error?.message, error?.statusCode);
+
         ErrorResponse.error= error;
         return res.status(error.statusCode).json(ErrorResponse);
     }
