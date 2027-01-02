@@ -9,5 +9,6 @@ router.post('/', middleware.validateFlightCreateRequest, FlightControllers.creat
 router.get('/', FlightControllers.getAllFlightsController);
 router.get('/:id', FlightControllers.getFlightByIdController);
 router.put('/:id', FlightControllers.updateFlightController);
+router.patch("/:id/seats", middleware.validateFlightSeatUpdateRequest, FlightControllers.updateRemainingSeatsController);
 
 export default router;
